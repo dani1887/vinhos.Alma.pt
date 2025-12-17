@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>ALMA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #681220;
+      color: #fff;
+      padding: 15px 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header img {
+      height: 90px;
+      margin-bottom: 10px;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* TEXTO + VÍDEO */
+    .about-section {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      margin-bottom: 50px;
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .about-text h2 {
+      margin-bottom: 15px;
+    }
+
+    /* VÍDEO VERTICAL */
+    .video-container {
+      flex: 1;
+      height: 450px;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* DIVISOR ARTÍSTICO – OPÇÃO 2 */
+    .divider-ornate {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin: 60px 0 40px;
+    }
+
+    .divider-ornate span {
+      color: #681220;
+      font-size: 18px;
+    }
+
+    .divider-ornate::before,
+    .divider-ornate::after {
+      content: "";
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #681220,
+        transparent
+      );
+    }
+
+    /* SLIDESHOW */
+    .slideshow-wrapper {
+      position: relative;
+      height: 400px;
+      margin-top: 20px;
+    }
+
+    .slideshow-row {
+      display: flex;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .slideshow-row img {
+      flex: 1;
+      object-fit: cover;
+      border-radius: 5px;
+      transition: opacity 1s ease;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #681220;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .about-section {
+        flex-direction: column;
+      }
+
+      .video-container {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo ALMA">
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="contato.html">Contatos</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- TEXTO + VÍDEO -->
+    <div class="about-section">
+
+      <div class="about-text">
+        <h2>Sobre Nossa Marca</h2>
+        <p>
+          A ALMA não é apenas um Vinho do Porto — é uma experiência que nasce da cultura,
+          do respeito e da autenticidade. Cada garrafa guarda uma história, um legado e
+          um instante de elegância que desperta os sentidos e celebra a verdadeira essência
+          do Douro.
+          <br><br>
+          Com as variantes Alma Nobre e Alma Velha, a marca revela diferentes interpretações
+          do mesmo território. São expressões únicas que transportam para o coração do vale,
+          onde a tradição se encontra com a ousadia.
+          <br><br>
+          Mais do que design ou rótulos sofisticados, a ALMA representa momentos — aqueles
+          que se vivem, se partilham e permanecem na memória. ALMA — tradição, carácter e
+          distinção que ecoam para o mundo.
+        </p>
+      </div>
+
+      <div class="video-container">
+        <video autoplay muted loop playsinline>
+          <source src="video.mp4" type="video/mp4">
+        </video>
+      </div>
+
+    </div>
+
+    <!-- DIVISOR ARTÍSTICO -->
+    <div class="divider-ornate">
+      <span>✦</span>
+      <span>✦</span>
+      <span>✦</span>
+    </div>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow-wrapper" id="slideshow-wrapper">
+      <div class="slideshow-row">
+        <img src="imagem1.jpg" alt="Imagem 1">
+        <img src="imagem2.jpg" alt="Imagem 2">
+        <img src="imagem3.jpg" alt="Imagem 3">
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 ALMA
+  </footer>
+
+  <script>
+    const imagesList = [
+      'imagem1.jpg',
+      'imagem2.jpg',
+      'imagem3.jpg',
+      'imagem4.jpg',
+      'imagem5.jpg',
+      'imagem6.jpg'
+    ];
+
+    const slideshowWrapper = document.getElementById('slideshow-wrapper');
+    const slideshowRow = slideshowWrapper.querySelector('.slideshow-row');
+
+    let currentIndex = 0;
+    let interval;
+    const changeTime = 5000;
+
+    function updateImages() {
+      for (let i = 0; i < 3; i++) {
+        const imgIndex = (currentIndex + i) % imagesList.length;
+        slideshowRow.children[i].src = imagesList[imgIndex];
+      }
+      currentIndex = (currentIndex + 3) % imagesList.length;
+    }
+
+    function startSlideshow() {
+      interval = setInterval(updateImages, changeTime);
+    }
+
+    function stopSlideshow() {
+      clearInterval(interval);
+    }
+
+    slideshowWrapper.addEventListener('mouseenter', stopSlideshow);
+    slideshowWrapper.addEventListener('mouseleave', startSlideshow);
+
+    startSlideshow();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Contatos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; background-color: #f4f4f4; color: #333; }
+
+        /* Header */
+        header { 
+            background-color: #681220; 
+            color: #fff; 
+            padding: 15px 0; 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+        header img { height: 90px; margin-bottom: 10px; }
+
+        /* Menu */
+        nav a { 
+            color: #fff; 
+            margin: 0 15px; 
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+        nav a:hover { text-decoration: underline; }
+
+        /* Conteúdo */
+        .container { max-width: 600px; margin: 20px auto; padding: 0 20px; }
+        form { background-color: #fff; padding: 20px; border-radius: 5px; }
+        form input, form textarea, form button { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        form button { background-color: #681220; color: #fff; border: none; cursor: pointer; }
+        form button:hover { background-color: #8B1F36; }
+
+        /* Footer */
+        footer { background-color: #681220; color: #fff; text-align: center; padding: 10px 0; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo da Marca">
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="contato.html">Contatos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Fale Connosco</h2>
+        <form>
+            <input type="text" placeholder="Seu nome" required>
+            <input type="email" placeholder="Seu email" required>
+            <textarea placeholder="Mensagem" rows="5" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2025 Alma
+    </footer>
+</body>
+</html>
